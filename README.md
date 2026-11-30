@@ -1,75 +1,65 @@
-# React + TypeScript + Vite
+# 5×5 Warehouse Shuttle — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite single-page application for operating and monitoring the **5×5 Warehouse Shuttle** (`A1`–`E5`), featuring role-based UI controls (`Admin`, `Technician`, `Auditor`), green/red floor occupancy visualization, load/unload forms, and an Admin User Management modal.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Tech Stack
 
-## React Compiler
+- **Framework:** React 18+ with Vite
+- **Styling:** Tailwind CSS
+- **HTTP Client:** Native `fetch` wrapper with DRF `Basic` authentication (`src/api/warehouseApi.tsx`)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 1. Prerequisites
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **Node.js** 18+ and **npm**
+- Running Django REST Framework backend (defaults to `http://127.0.0.1:8000/`)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 2. Install Dependencies
 
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### 3. Run Local Development Server
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run dev
 ```
+
+Open the URL shown in your terminal (typically `http://localhost:5173`).
+
+---
+
+## UI Features & Role Behavior
+
+### 5×5 Warehouse Floor (`A1`–`E5`)
+- **`A1` (Amber):** Transfer point (`In / Out`).
+- **Unoccupied Slots (Green):** Available storage locations. Clicking a green cell pre-fills the **Load Pallet** form's target slot.
+- **Occupied Slots (Red):** Displays `Pallet ID`, `SKU`, `Units`, and `Description`. Clicking a red cell pre-fills the **Unload Pallet** form.
+
+### Role-Based Access in UI
+
+| Role | Capabilities |
+| :--- | :--- |
+| **Auditor** | Read-only access to the 5×5 floor grid and slot details. |
+| **Technician** | View grid + submit **Load (`A1 → Storage`)** and **Unload (`Storage → A1`)** forms. |
+| **Admin** | Full Technician access + **Manage Users** modal (`Add`, `Edit`, `Delete` users/roles) + **Reset Seed Data**. |
+
+---
+
+## Deployment Notes
+
+1. Build the static bundle:
+   ```bash
+   npm run build
+   ```
+2. Deploy the generated **`dist/`** directory to any static host 
+  - Ensure your backend's `CORS_ALLOWED_ORIGINS` includes your deployed frontend URL
+
+---
